@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cute Si Application for 2027 💌</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --rose-light: #ff85b3;
+      --rose-mid: #ff4d8d;
+      --rose-deep: #b80f52;
+      --lavender-light: #e0b3ff;
+      --peach-light: #ffb3c6;
+      --cream: #fff0f6;
+      --cream-dark: #ffd6e7;
+      --gold: #d49b6a;
+      --gold-light: #f2d0b4;
+      --text-main: #4a152e;
+      --text-heading: #9c0d45;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Lora', serif;
+      color: var(--text-main);
+      background: linear-gradient(135deg, #c2185b 0%, #e91e63 40%, #d81b60 72%, #ad1457 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient floating hearts, stars & emojis */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      contain: strict;
+    }
+
+    .ambient-item {
+      position: absolute;
+      bottom: -40px;
+      user-select: none;
+      pointer-events: none;
+      animation: floatUpEmoji linear infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatUpEmoji {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.75);
+        opacity: 0;
+      }
+      12% { opacity: 0.9; }
+      50% { transform: translate3d(18px, -55vh, 0) rotate(16deg) scale(1.05); }
+      88% { opacity: 0.9; }
+      100% {
+        transform: translate3d(-16px, -115vh, 0) rotate(-14deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Typography helpers */
+    .font-script { font-family: 'Great Vibes', cursive; }
+    .font-serif-elegant { font-family: 'Playfair Display', serif; }
+
+    /* =========================================
+       STEP 1: ENVELOPE SCREEN
+       ========================================= */
+    .stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+
+    .stage.hidden-stage {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 0, 0) scale(0.96);
+      position: fixed;
+      inset: 0;
+    }
+
+    .touch-prompt {
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      font-weight: 600;
+      color: var(--rose-deep);
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+      padding: 0.5rem 1.25rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      box-shadow: 0 0 18px rgba(244, 164, 180, 0.55);
+      animation: glowPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+      50% {
+        opacity: 0.72;
+        transform: translate3d(0, -3px, 0);
+      }
+    }
+
+    /* Envelope Wrapper with floating animation */
+    .envelope-float {
+      animation: envFloat 3.8s ease-in-out infinite;
+      cursor: pointer;
+      perspective: 1200px;
+      will-change: transform;
+    }
+
+    .envelope-float.opening {
+      animation: none;
+    }
+
+    @keyframes envFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.5deg); }
+      50% { transform: translate3d(0, -10px, 0) rotate(0.5deg); }
+    }
+
+    .envelope {
+      position: relative;
+      width: min(330px, 86vw);
+      height: calc(min(330px, 86vw) * 0.68);
+      border-radius: 14px;
+      box-shadow: 0 24px 55px rgba(74, 14, 38, 0.42), 0 8px 20px rgba(0, 0, 0, 0.2);
+      background: linear-gradient(145deg, #ff7eb3 0%, #e83e8c 100%);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    /* Inside back of envelope */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #b81d5c 0%, #e04684 100%);
+      overflow: hidden;
+    }
+
+    /* Letter peeking & emerging */
+    .envelope-letter {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 8%;
+      height: 82%;
+      background: linear-gradient(180deg, #fffdf8 0%, var(--cream) 100%);
+      border-radius: 10px;
+      border: 1.5px solid var(--gold-light);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      text-align: center;
+      z-index: 2;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope.is-open .envelope-letter {
+      transform: translate3d(0, -68%, 0) scale(1.03);
+      z-index: 4;
+    }
+
+    /* Envelope front pockets */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: 14px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before,
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+
+    .envelope-pocket::before {
+      left: 0;
+      border-width: calc(min(330px, 86vw) * 0.34) 0 calc(min(330px, 86vw) * 0.34) calc(min(330px, 86vw) * 0.52);
+      border-color: transparent transparent transparent #ff5c9c;
+    }
+
+    .envelope-pocket::after {
+      right: 0;
+      border-width: calc(min(330px, 86vw) * 0.34) calc(min(330px, 86vw) * 0.52) calc(min(330px, 86vw) * 0.34) 0;
+      border-color: transparent #f0488a transparent transparent;
+    }
+
+    .envelope-bottom-flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0;
+      z-index: 3;
+      border-style: solid;
+      border-width: 0 calc(min(330px, 86vw) * 0.5) calc(min(330px, 86vw) * 0.36) calc(min(330px, 86vw) * 0.5);
+      border-color: transparent transparent #ff6ea7 transparent;
+      border-radius: 0 0 14px 14px;
+      pointer-events: none;
+    }
+
+    /* Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 0;
+      z-index: 5;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.08s ease 0.3s;
+      border-style: solid;
+      border-width: calc(min(330px, 86vw) * 0.38) calc(min(330px, 86vw) * 0.5) 0 calc(min(330px, 86vw) * 0.5);
+      border-color: #d6286e transparent transparent transparent;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .envelope.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: calc(min(330px, 86vw) * 0.34);
+      left: 50%;
+      transform: translate3d(-50%, -50%, 0);
+      z-index: 6;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #e88ca0 0%, #c96277 55%, #9b3e52 100%);
+      border: 2px solid rgba(255, 232, 236, 0.5);
+      box-shadow: 0 6px 16px rgba(107, 51, 60, 0.35), inset 0 2px 5px rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      will-change: transform, opacity;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .envelope.is-open .wax-seal {
+      opacity: 0;
+      transform: translate3d(-50%, -50%, 0) scale(0.5);
+      pointer-events: none;
+    }
+
+    /* =========================================
+       STEP 2 & 3: THE FULL CARD
+       ========================================= */
+    .card-stage {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      min-height: 100vh;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 1.25rem 0.9rem 2.5rem;
+    }
+
+    .card-stage.active {
+      display: flex;
+    }
+
+    .card-outer {
+      width: 100%;
+      max-width: 520px;
+      transform-origin: center top;
+      transform: translate3d(0, 28px, 0) scale(0.95);
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .card-stage.revealed .card-outer {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+
+    .card-paper {
+      position: relative;
+      background: linear-gradient(180deg, #fff2f8 0%, #ffd9ec 50%, #f7d6ff 100%);
+      border-radius: 26px;
+      border: 3px solid #ff4d94;
+      box-shadow:
+        0 24px 55px rgba(74, 14, 38, 0.34),
+        inset 0 0 0 5px rgba(255, 255, 255, 0.8);
+      padding: 1.75rem 1.35rem 1.85rem;
+      overflow: hidden;
+    }
+
+    @media (min-width: 480px) {
+      .card-paper {
+        padding: 2.25rem 2rem 2.25rem;
+      }
+    }
+
+    .corner-accent {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+    .corner-tl { top: -8px; left: -8px; }
+    .corner-tr { top: -8px; right: -8px; transform: scaleX(-1); }
+    .corner-bl { bottom: -8px; left: -8px; transform: scaleY(-1); }
+    .corner-br { bottom: -8px; right: -8px; transform: scale(-1, -1); }
+
+    .card-top-bow {
+      display: flex;
+      justify-content: center;
+      margin-bottom: -14px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .card-title-header {
+      text-align: center;
+      margin-bottom: 1.1rem;
+    }
+
+    .card-title-main {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 8.5vw, 3.2rem);
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 3px 14px rgba(107, 11, 49, 0.55);
+    }
+
+    .card-title-sub {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(1.6rem, 5.8vw, 2.15rem);
+      line-height: 1.25;
+      color: #ffe3f0;
+      text-shadow: 0 2px 10px rgba(107, 11, 49, 0.5);
+      margin-top: 0.1rem;
+    }
+
+    .divider-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e69bb5, transparent);
+      margin: 1rem 0;
+      opacity: 0.75;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--text-heading);
+      font-size: 1.02rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .validity-box {
+      background: linear-gradient(135deg, #ffe6f0 0%, #f7e6ff 100%);
+      border: 1px solid rgba(230, 155, 181, 0.55);
+      border-radius: 14px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    /* =========================================
+       STEP 4: INTERACTIVE OPTIONS
+       ========================================= */
+    .option-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 14px;
+      border: 1.5px solid rgba(201, 169, 110, 0.45);
+      background: rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease;
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-main);
+      will-change: transform;
+    }
+
+    .option-item.selected {
+      border-color: var(--rose-deep);
+      background: linear-gradient(135deg, #fff0f4 0%, #ffe3ea 100%);
+      box-shadow: 0 4px 12px rgba(201, 98, 119, 0.2);
+      color: var(--text-heading);
+      font-weight: 600;
+      transform: translate3d(0, 0, 0) scale(1.015);
+    }
+
+    .custom-checkbox {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 7px;
+      border: 2px solid #c5b4a5;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .option-item.selected .custom-checkbox {
+      border-color: var(--rose-deep);
+      background: var(--rose-deep);
+    }
+
+    .check-mark {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: all 0.2s ease;
+      stroke: #fff;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .option-item.selected .check-mark {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .confirm-btn {
+      width: 100%;
+      margin-top: 0.9rem;
+      padding: 0.95rem 1.25rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: linear-gradient(135deg, #ff4d94 0%, #e60067 100%);
+      box-shadow: 0 8px 20px rgba(230, 0, 103, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0) scale(0.97);
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .confirm-btn.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    .confirm-btn:active {
+      transform: translate3d(0, 0, 0) scale(0.98);
+    }
+
+    /* =========================================
+       STEP 5: CONGRATULATIONS OVERLAY
+       ========================================= */
+    .celebration-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: radial-gradient(circle at center, rgba(255, 240, 244, 0.95) 0%, rgba(194, 24, 91, 0.92) 100%);
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .celebration-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .celebration-card {
+      position: relative;
+      z-index: 102;
+      max-width: 390px;
+      width: 100%;
+      background: linear-gradient(180deg, #fffdf9 0%, #fcf2e8 100%);
+      border-radius: 28px;
+      border: 2.5px solid var(--gold);
+      padding: 2.25rem 1.75rem;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(80, 24, 36, 0.32);
+      transform: translate3d(0, 18px, 0) scale(0.86);
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+    }
+
+    .celebration-overlay.active .celebration-card {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 101;
+    }
+
+    .approved-stamp {
+      display: inline-block;
+      margin-top: 0.9rem;
+      padding: 0.35rem 1.1rem;
+      border-radius: 9999px;
+      border: 1.5px dashed var(--rose-deep);
+      background: #fff0f4;
+      color: var(--rose-deep);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Background Particles -->
+  <div class="ambient-bg" id="ambient-bg"></div>
+
+  <!-- ============================================
+       STEP 1: ANIMATED ENVELOPE (FIRST SCREEN)
+       ============================================ -->
+  <section class="stage" id="envelope-stage" aria-label="Envelope Invitation">
+    <div class="touch-prompt">TOUCH TO OPEN</div>
+
+    <div class="envelope-float" id="envelope-trigger" role="button" tabindex="0" aria-label="Touch to open envelope">
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+
+        <!-- Emerging Card Preview -->
+        <div class="envelope-letter">
+          <div class="font-script text-2xl sm:text-3xl text-[#c96277] leading-tight">
+            Cute Si Application
+          </div>
+          <div class="font-script text-xl sm:text-2xl text-[#a86c36]">
+            for 2027 🥺🎀
+          </div>
+          <div class="text-[0.7rem] tracking-widest uppercase text-[#8f6a64] mt-2 font-semibold">
+            For Hina Qureshi (Catto)
+          </div>
+        </div>
+
+        <div class="envelope-pocket"></div>
+        <div class="envelope-bottom-flap"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">💌</div>
+      </div>
+    </div>
+
+    <p class="mt-7 text-xs tracking-widest uppercase text-[#7a504b]/80 font-medium">
+      A special delivery from Umair Qureshi
+    </p>
+  </section>
+
+  <!-- ============================================
+       STEP 2, 3 & 4: FULL DIGITAL CARD
+       ============================================ -->
+  <main class="card-stage" id="card-stage">
+    <div class="card-outer">
+
+      <!-- Card Title Above Paper -->
+      <div class="card-title-header">
+        <h1 class="card-title-main">💌 Cute Si Application</h1>
+        <div class="card-title-sub">for 2027 🥺🎀</div>
+      </div>
+
+      <!-- Decorative Bow SVG -->
+      <div class="card-top-bow" aria-hidden="true">
+        <svg width="96" height="48" viewBox="0 0 96 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M48 24C38 10 18 4 12 16C8 24 22 30 48 24Z" fill="#F29EB0" stroke="#C96277" stroke-width="1.5"/>
+          <path d="M48 24C58 10 78 4 84 16C88 24 74 30 48 24Z" fill="#F29EB0" stroke="#C96277" stroke-width="1.5"/>
+          <path d="M44 26L30 44L38 41L46 28" fill="#E6889C" stroke="#C96277" stroke-width="1.2"/>
+          <path d="M52 26L66 44L58 41L50 28" fill="#E6889C" stroke="#C96277" stroke-width="1.2"/>
+          <ellipse cx="48" cy="24" rx="7" ry="6" fill="#E27C92" stroke="#C96277" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <!-- Main Card Paper -->
+      <article class="card-paper">
+        <!-- Corner Floral Accents -->
+        <svg class="corner-accent corner-tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M8 72C8 36 36 8 72 8" stroke="#C9A96E" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="18" cy="18" r="8" fill="#F4A4B4" opacity="0.5"/>
+          <circle cx="32" cy="12" r="5" fill="#B8D3CC" opacity="0.7"/>
+          <circle cx="12" cy="32" r="5" fill="#B8D3CC" opacity="0.7"/>
+        </svg>
+        <svg class="corner-accent corner-tr" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M8 72C8 36 36 8 72 8" stroke="#C9A96E" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="18" cy="18" r="8" fill="#F4A4B4" opacity="0.5"/>
+          <circle cx="32" cy="12" r="5" fill="#B8D3CC" opacity="0.7"/>
+          <circle cx="12" cy="32" r="5" fill="#B8D3CC" opacity="0.7"/>
+        </svg>
+        <svg class="corner-accent corner-bl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M8 72C8 36 36 8 72 8" stroke="#C9A96E" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="18" cy="18" r="8" fill="#F4A4B4" opacity="0.5"/>
+          <circle cx="32" cy="12" r="5" fill="#B8D3CC" opacity="0.7"/>
+          <circle cx="12" cy="32" r="5" fill="#B8D3CC" opacity="0.7"/>
+        </svg>
+        <svg class="corner-accent corner-br" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M8 72C8 36 36 8 72 8" stroke="#C9A96E" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="18" cy="18" r="8" fill="#F4A4B4" opacity="0.5"/>
+          <circle cx="32" cy="12" r="5" fill="#B8D3CC" opacity="0.7"/>
+          <circle cx="12" cy="32" r="5" fill="#B8D3CC" opacity="0.7"/>
+        </svg>
+
+        <!-- Recipient Block -->
+        <div class="text-[0.95rem] leading-relaxed mb-3.5 relative z-10">
+          <p class="font-medium text-[#6b333c]">To,</p>
+          <p class="font-medium">My Favourite Person</p>
+          <p class="font-semibold text-[#5a2f35]">Hina Qureshi (Catto) 🥺❤️</p>
+        </div>
+
+        <!-- Subject -->
+        <div class="text-[0.96rem] font-bold text-[#6b333c] bg-[#f9ece6]/80 border border-[#e5d1a7]/60 rounded-xl px-3.5 py-2 mb-4 relative z-10">
+          Subject: 2027 Mein Bhi Aapka Sath Chahiye 🫶
+        </div>
+
+        <!-- Opening Paragraph -->
+        <div class="text-[0.92rem] leading-relaxed mb-4 relative z-10 space-y-1.5">
+          <p class="font-semibold text-[#5a2f35]">Dear Catto, 🥺💗</p>
+          <p>
+            Bari hi masoomiyat ke sath aapse ek choti si darkhwast hai ke please 2027 mein bhi mera sath mat chhoriye ga. Mujhe aapki aadat ho chuki hai, is liye aapka sath bohat zaroori hai. 🙈💕
+          </p>
+        </div>
+
+        <div class="divider-line"></div>
+
+        <!-- Conditions Section -->
+        <section class="mb-4 relative z-10">
+          <h2 class="section-heading">🎀 Meri Kuch Cute Si Conditions:</h2>
+          <ul class="text-[0.9rem] leading-relaxed space-y-1.5 pl-4 list-disc marker:text-[#c96277]">
+            <li>Roz mujhse baat karni hogi. 🥺</li>
+            <li>Mujhe tang karna allowed hai, lekin naraz karna nahi. 😤😂</li>
+            <li>Meri har choti baat sunni hogi. 🙈</li>
+            <li>Larai hone par ego nahi, sorry bolna hoga. ❤️</li>
+            <li>Kabhi mujhe ignore nahi karna. 🥺</li>
+            <li>Meri pagalpan wali harkatein bardasht karni hongi. 😂</li>
+            <li>2027 mein hamari bonding aur bhi pyari honi chahiye. 🫂</li>
+          </ul>
+        </section>
+
+        <!-- Special Request -->
+        <section class="mb-4 relative z-10">
+          <h2 class="section-heading">💗 Special Request:</h2>
+          <p class="text-[0.9rem] leading-relaxed">
+            Kabhi busy ho jayein toh bata dena, naraz ho jayein toh mana lena, aur kabhi koi problem ho toh mil kar solve kar lena. Bas sath nahi chhorna. 🥺❤️
+          </p>
+        </section>
+
+        <!-- Validity & Renewal Boxes -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4 relative z-10">
+          <div class="validity-box">
+            <div class="text-[0.82rem] font-bold text-[#6b333c]">Application Validity:</div>
+            <div class="text-[0.84rem] mt-0.5">01 January 2027 – 31 December 2027</div>
+          </div>
+          <div class="validity-box flex flex-col justify-center">
+            <div class="text-[0.84rem]">
+              <span class="font-bold text-[#6b333c]">Renewal:</span> Lifetime ∞💍
+            </div>
+          </div>
+        </div>
+
+        <!-- Final Words -->
+        <section class="mb-4 relative z-10">
+          <h2 class="section-heading">Final Words:</h2>
+          <p class="text-[0.9rem] leading-relaxed">
+            Mujhe aapse koi mehnga gift nahi chahiye, bas 2027 ke har din mein aapki thori si attention, dher sara pyaar aur hamari cute si pagalpan wali bonding chahiye. 💗
+          </p>
+        </section>
+
+        <div class="divider-line"></div>
+
+        <!-- STEP 4: Three Interactive Selection Options -->
+        <section class="mb-5 relative z-10" aria-label="Select your response">
+          <h2 class="section-heading mb-2.5">Please Select One:</h2>
+          <div class="space-y-2.5" id="options-group">
+            <button type="button" class="option-item" data-value="YES, Application Approved 🥺">
+              <span class="custom-checkbox">
+                <svg class="check-mark" viewBox="0 0 16 16"><path d="M3 8.5L6.5 12L13 4"/></svg>
+              </span>
+              <span>YES, Application Approved 🥺</span>
+            </button>
+
+            <button type="button" class="option-item" data-value="YES, WITH LOTS OF LOVE ❤️">
+              <span class="custom-checkbox">
+                <svg class="check-mark" viewBox="0 0 16 16"><path d="M3 8.5L6.5 12L13 4"/></svg>
+              </span>
+              <span>YES, WITH LOTS OF LOVE ❤️</span>
+            </button>
+
+            <button type="button" class="option-item" data-value="LIFETIME APPROVED ∞💗">
+              <span class="custom-checkbox">
+                <svg class="check-mark" viewBox="0 0 16 16"><path d="M3 8.5L6.5 12L13 4"/></svg>
+              </span>
+              <span>LIFETIME APPROVED ∞💗</span>
+            </button>
+          </div>
+
+          <button type="button" class="confirm-btn" id="confirm-btn">
+            Confirm My Selection 💌
+          </button>
+        </section>
+
+        <!-- Sender & Approval Line -->
+        <footer class="text-[0.88rem] space-y-1.5 relative z-10 pt-1">
+          <p class="flex items-end flex-wrap gap-1.5">
+            <span class="font-bold text-[#5a2f35]">Applicant / Sender:</span>
+            <span class="font-script text-xl text-[#b80f52] leading-none pb-0.5 px-1">Umair Qureshi</span>
+            <span>🙈</span>
+          </p>
+          <p class="flex items-end flex-wrap gap-1.5">
+            <span class="font-bold text-[#5a2f35]">Approved By:</span>
+            <span id="approved-by-line" class="inline-block min-w-[140px] border-b border-[#5a2f35] text-center font-script text-xl text-[#b80f52] leading-none pb-0.5 px-2"></span>
+            <span>💕</span>
+          </p>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <!-- ============================================
+       STEP 5: CONGRATULATIONS OVERLAY
+       ============================================ -->
+  <div class="celebration-overlay" id="celebration-overlay" aria-live="polite">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="celebration-card">
+      <div class="text-5xl mb-3">🎉💖</div>
+      <h2 class="font-script text-4xl font-bold text-[#c96277] mb-2">Congratulations!</h2>
+      <p class="text-sm text-[#4a3531] leading-relaxed">
+        Your application response has been joyfully confirmed for 2027!
+      </p>
+      <div class="approved-stamp" id="selected-stamp"></div>
+      <p class="text-xs text-[#8f6a64] mt-5">
+        Returning to envelope in a moment…
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================
+    // AMBIENT FLOATING HEARTS, STARS & EMOJIS
+    // =========================================
+    const ambientBg = document.getElementById('ambient-bg');
+    const floatingSymbols = ['❤️', '💖', '💗', '💕', '💓', '💘', '💝', '💞', '🩷', '✨', '⭐', '🌸', '🎀', '🥺', '💫'];
+    const bgFragment = document.createDocumentFragment();
+    for (let i = 0; i < 16; i++) {
+      const item = document.createElement('span');
+      item.className = 'ambient-item';
+      item.textContent = floatingSymbols[Math.floor(Math.random() * floatingSymbols.length)];
+      const size = Math.random() * 16 + 13;
+      item.style.fontSize = `${size}px`;
+      item.style.left = `${Math.random() * 94}%`;
+      item.style.animationDuration = `${Math.random() * 5 + 6}s`;
+      item.style.animationDelay = `${Math.random() * 4}s`;
+      bgFragment.appendChild(item);
+    }
+    ambientBg.appendChild(bgFragment);
+
+    // =========================================
+    // ELEMENT REFERENCES
+    // =========================================
+    const envelopeStage = document.getElementById('envelope-stage');
+    const envelopeTrigger = document.getElementById('envelope-trigger');
+    const envelope = document.getElementById('envelope');
+    const cardStage = document.getElementById('card-stage');
+    const optionButtons = document.querySelectorAll('.option-item');
+    const confirmBtn = document.getElementById('confirm-btn');
+    const approvedByLine = document.getElementById('approved-by-line');
+    const celebrationOverlay = document.getElementById('celebration-overlay');
+    const selectedStamp = document.getElementById('selected-stamp');
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const ctx = confettiCanvas.getContext('2d');
+
+    let selectedOption = null;
+    let isOpening = false;
+    let confettiParticles = [];
+    let confettiAnimationId = null;
+
+    // =========================================
+    // STEP 1 -> STEP 2 -> STEP 3: OPEN ENVELOPE
+    // =========================================
+    function openEnvelope() {
+      if (isOpening) return;
+      isOpening = true;
+
+      playSoundEffect('open');
+
+      envelopeTrigger.classList.add('opening');
+      envelope.classList.add('is-open');
+
+      setTimeout(() => {
+        envelopeStage.classList.add('hidden-stage');
+        cardStage.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            cardStage.classList.add('revealed');
+          });
+        });
+      }, 950);
+    }
+
+    envelopeTrigger.addEventListener('click', openEnvelope);
+    envelopeTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    // =========================================
+    // STEP 4: SINGLE-SELECT OPTIONS & CONFIRM
+    // =========================================
+    optionButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playSoundEffect('select');
+        optionButtons.forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedOption = btn.getAttribute('data-value');
+        approvedByLine.textContent = 'Hina Qureshi (Catto)';
+        confirmBtn.classList.add('visible');
+      });
+    });
+
+    confirmBtn.addEventListener('click', () => {
+      if (!selectedOption) return;
+      playSoundEffect('celebrate');
+      startCelebration(selectedOption);
+    });
+
+    // =========================================
+    // STEP 5: CELEBRATION & RESET TO ENVELOPE
+    // =========================================
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function createConfetti() {
+      resizeCanvas();
+      const colors = ['#f4a4b4', '#c96277', '#e5d1a7', '#c9a96e', '#b8d3cc', '#ffffff'];
+      confettiParticles = [];
+      for (let i = 0; i < 65; i++) {
+        confettiParticles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: Math.random() * -confettiCanvas.height,
+          w: Math.random() * 9 + 5,
+          h: Math.random() * 5 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 2.8 + 1.6,
+          speedX: (Math.random() - 0.5) * 1.8,
+          angle: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 6,
+          opacity: Math.random() * 0.5 + 0.5
+        });
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles.forEach((p) => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.angle += p.spin;
+        if (p.y > confettiCanvas.height + 20) {
+          p.y = -15;
+          p.x = Math.random() * confettiCanvas.width;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angle * Math.PI) / 180);
+        ctx.globalAlpha = p.opacity;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      confettiAnimationId = requestAnimationFrame(animateConfetti);
+    }
+
+    function stopConfetti() {
+      if (confettiAnimationId) {
+        cancelAnimationFrame(confettiAnimationId);
+        confettiAnimationId = null;
+      }
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+
+    function startCelebration(choiceText) {
+      selectedStamp.textContent = choiceText;
+      celebrationOverlay.classList.add('active');
+      createConfetti();
+      animateConfetti();
+
+      setTimeout(() => {
+        celebrationOverlay.classList.remove('active');
+        setTimeout(() => {
+          stopConfetti();
+          resetToEnvelope();
+        }, 400);
+      }, 4000);
+    }
+
+    function resetToEnvelope() {
+      cardStage.classList.remove('revealed');
+      setTimeout(() => {
+        cardStage.classList.remove('active');
+        envelopeStage.classList.remove('hidden-stage');
+
+        requestAnimationFrame(() => {
+          envelope.classList.remove('is-open');
+          envelopeTrigger.classList.remove('opening');
+
+          selectedOption = null;
+          optionButtons.forEach((b) => b.classList.remove('selected'));
+          confirmBtn.classList.remove('visible');
+          approvedByLine.textContent = '';
+          isOpening = false;
+        });
+      }, 420);
+    }
+
+    // =========================================
+    // ROMANTIC BACKGROUND MUSIC (AUTO-STOP ON EXIT)
+    // =========================================
+    // SHORT TOUCH & ACTION SOUND EFFECTS (NO BGM)
+    // =========================================
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let sfxCtx = null;
+
+    function getSfxContext() {
+      if (!AudioCtx) return null;
+      if (!sfxCtx) {
+        sfxCtx = new AudioCtx();
+      }
+      if (sfxCtx.state === 'suspended') {
+        sfxCtx.resume().catch(() => {});
+      }
+      return sfxCtx;
+    }
+
+    function tone(ctx, freq, startOffset, duration, volume, type = 'sine') {
+      const start = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    function playSoundEffect(kind) {
+      const ctx = getSfxContext();
+      if (!ctx) return;
+
+      if (kind === 'open') {
+        // Soft rising chime for opening envelope
+        tone(ctx, 523.25, 0, 0.14, 0.08, 'triangle');
+        tone(ctx, 659.25, 0.08, 0.16, 0.08, 'triangle');
+        tone(ctx, 783.99, 0.16, 0.22, 0.07, 'sine');
+      } else if (kind === 'select') {
+        // Crisp cute tap for selecting an option
+        tone(ctx, 620, 0, 0.08, 0.07, 'sine');
+        tone(ctx, 840, 0.045, 0.09, 0.05, 'triangle');
+      } else if (kind === 'celebrate') {
+        // Short celebratory arpeggio on confirm
+        tone(ctx, 523.25, 0, 0.12, 0.09, 'triangle');
+        tone(ctx, 659.25, 0.07, 0.12, 0.09, 'triangle');
+        tone(ctx, 783.99, 0.14, 0.14, 0.09, 'triangle');
+        tone(ctx, 1046.5, 0.22, 0.28, 0.08, 'sine');
+      }
+    }
+  </script>
+</body>
+</html>
